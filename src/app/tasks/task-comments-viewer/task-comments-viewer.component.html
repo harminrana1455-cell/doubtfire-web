@@ -255,6 +255,26 @@
                           matTooltipShowDelay="1000"
                           [matTooltip]="comment.createdAt | localizedDateTime"
                         >
+                          @if (comment.annotation) {
+                            <button
+                              class="mb-1 inline-flex items-center gap-1 rounded bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 hover:bg-blue-100"
+                              type="button"
+                              (click)="jumpToAnnotation(comment)"
+                            >
+                              <mat-icon class="size-3.5! text-[14px]!">{{
+                                  comment.annotation.annotationType === 'pin'
+                                    ? 'push_pin'
+                                    : 'border_color'
+                                }}</mat-icon
+                              >
+                              <span>
+                                {{
+                                  comment.annotation.annotationType === 'pin' ? 'Pin' : 'Highlight'
+                                }}
+                                • Page {{ comment.annotation.pageNumber }}
+                              </span>
+                            </button>
+                          }
                           <div class="markdown-to-html" [innerHTML]="comment.text | marked"></div>
                         </div>
                       }

@@ -3,7 +3,9 @@ import {Project, Task, TaskCommentService, User} from 'src/app/api/models/doubtf
 import {AppInjector} from 'src/app/app-injector';
 import {AlertService} from 'src/app/common/services/alert.service';
 import {DoubtfireConstants} from 'src/app/config/constants/doubtfire-constants';
+import {SubmissionAnnotationService} from '../../services/submission-annotation.service';
 import {UserService} from '../../services/user.service';
+import {TaskCommentAnnotationSummary} from '../submission-annotation/submission-annotation';
 
 export class TaskComment extends Entity {
   private static readonly EDIT_WINDOW_MS = 10 * 60 * 1000;
@@ -23,6 +25,7 @@ export class TaskComment extends Entity {
   commentType: string = 'text';
   isNew: boolean;
   replyToId: number;
+  annotation?: TaskCommentAnnotationSummary;
 
   // Data calculated from the above
   initials: string;
@@ -104,6 +107,11 @@ export class TaskComment extends Entity {
       .subscribe({
         next: (_response: object) => {
           // this.task.comments = this.task.comments.filter((e: TaskComment) => e.id !== this.id);
+          if (this.annotation) {
+            AppInjector.get(SubmissionAnnotationService).annotationsChanged$.next({
+              taskId: this.task.id,
+            });
+          }
           this.task.refreshCommentData();
         },
         error: (error: Error) => {

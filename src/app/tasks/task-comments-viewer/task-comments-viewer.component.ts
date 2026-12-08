@@ -5,6 +5,7 @@ import {
   Input,
   OnChanges,
   OnDestroy,
+  Optional,
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import {
   Project,
   ScormComment,
   ScormExtensionComment,
+  SubmissionAnnotationService,
   Task,
   TaskComment,
   TaskCommentService,
@@ -66,6 +68,7 @@ export class TaskCommentsViewerComponent implements OnChanges, OnDestroy {
     private constants: DoubtfireConstants,
     private commentsModalRef: CommentsModalService,
     private alerts: AlertService,
+    @Optional() private submissionAnnotationService?: SubmissionAnnotationService,
   ) {
     this.commentAddedSub = this.taskCommentService.commentAdded$.subscribe((_tc: TaskComment) => {
       this.scrollDown();
@@ -87,6 +90,17 @@ export class TaskCommentsViewerComponent implements OnChanges, OnDestroy {
   ngOnDestroy(): void {
     this.taskStatusSub?.unsubscribe();
     this.commentAddedSub?.unsubscribe();
+  }
+
+  public jumpToAnnotation(comment: TaskComment): void {
+    if (!comment.annotation || !this.task?.id) {
+      return;
+    }
+    this.submissionAnnotationService?.focusAnnotation$.next({
+      taskId: this.task.id,
+      annotationId: comment.annotation.id,
+      pageNumber: comment.annotation.pageNumber,
+    });
   }
 
   public asAssessmentComment(comment: TaskComment): TaskAssessmentComment | null {

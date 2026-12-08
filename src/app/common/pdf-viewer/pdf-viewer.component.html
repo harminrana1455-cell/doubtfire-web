@@ -1,4 +1,8 @@
-<div id="pdfContainer">
+<div
+  id="pdfContainer"
+  [class.df-mode-highlight]="canAnnotate && annotationMode === 'highlight'"
+  [class.df-mode-pin]="canAnnotate && annotationMode === 'pin'"
+>
   <div id="actionBar">
     <div id="pdfViewActions" [hidden]="!pdfBlobUrl">
       <button aria-label="Switch viewer" mat-icon-button (click)="toggleNativePdfViewer()">
@@ -11,7 +15,31 @@
       <button aria-label="Download pdf" mat-icon-button (click)="downloadPdf()">
         <mat-icon>download</mat-icon>
       </button>
+
+      @if (canAnnotate && loaded && !useNativePdfViewer) {
+        <button
+          aria-label="Drop pin annotation"
+          mat-icon-button
+          matTooltip="Drop pin annotation"
+          type="button"
+          [color]="annotationMode === 'pin' ? 'primary' : undefined"
+          (click)="setAnnotationMode('pin')"
+        >
+          <mat-icon>push_pin</mat-icon>
+        </button>
+        <button
+          aria-label="Highlight text or area"
+          mat-icon-button
+          matTooltip="Highlight text or area"
+          type="button"
+          [color]="annotationMode === 'highlight' ? 'primary' : undefined"
+          (click)="setAnnotationMode('highlight')"
+        >
+          <mat-icon>border_color</mat-icon>
+        </button>
+      }
     </div>
+
     <div id="pdfActions" [hidden]="!loaded || useNativePdfViewer">
       <form #loginForm="ngForm">
         <mat-form-field appearance="outline" class="pdf-form-field" floatLabel="auto" ngSubmit>
@@ -26,7 +54,7 @@
           />
 
           <button
-            aria-label="Zoom in PDF button"
+            aria-label="Zoom out PDF button"
             mat-icon-button
             matSuffix
             type="button"
@@ -48,6 +76,134 @@
     </div>
   </div>
 
+  @if (canAnnotate && annotationMode !== 'none') {
+    <div class="df-annotation-banner">
+      @if (annotationMode === 'pin') {
+        <span>Click anywhere on a PDF page to drop a pin.</span>
+      } @else {
+        <span>Select text or drag a rectangle on a PDF page to highlight.</span>
+      }
+      <button mat-button type="button" (click)="setAnnotationMode('none')">Cancel</button>
+    </div>
+  }
+
+  @if (draftAnnotation) {
+    <div class="df-annotation-card">
+      <div class="df-annotation-card-header">
+        <span>
+          New {{ draftAnnotation.annotationType === 'pin' ? 'Pin' : 'Highlight' }} • Page
+          {{ draftAnnotation.pageNumber }}
+        </span>
+        <button aria-label="Close" mat-icon-button type="button" (click)="cancelDraft()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      @if (draftAnnotation.selectedText) {
+        <blockquote class="df-annotation-quote">“{{ draftAnnotation.selectedText }}”</blockquote>
+      }
+      <textarea
+        class="df-annotation-textarea"
+        name="draftAnnotationComment"
+        placeholder="Write feedback comment..."
+        rows="3"
+        [(ngModel)]="draftAnnotation.comment"
+      ></textarea>
+      <div class="df-annotation-card-actions">
+        <button mat-button type="button" [disabled]="isSavingAnnotation" (click)="cancelDraft()">
+          Cancel
+        </button>
+        <button
+          color="primary"
+          mat-raised-button
+          type="button"
+          [disabled]="isSavingAnnotation"
+          (click)="saveDraftAnnotation()"
+        >
+          Save Annotation
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (selectedAnnotation && !draftAnnotation) {
+    <div class="df-annotation-card">
+      <div class="df-annotation-card-header">
+        <span>
+          {{ selectedAnnotation.annotationType === 'pin' ? 'Pin' : 'Highlight' }} • Page
+          {{ selectedAnnotation.pageNumber }}
+          @if (selectedAnnotation.author) {
+            • {{ selectedAnnotation.author.firstName }} {{ selectedAnnotation.author.lastName }}
+          }
+        </span>
+        <button
+          aria-label="Close"
+          mat-icon-button
+          type="button"
+          (click)="closeSelectedAnnotation()"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      @if (selectedAnnotation.selectedText) {
+        <blockquote class="df-annotation-quote">“{{ selectedAnnotation.selectedText }}”</blockquote>
+      }
+      @if (editingAnnotationComment) {
+        <textarea
+          class="df-annotation-textarea"
+          name="editAnnotationComment"
+          rows="3"
+          [(ngModel)]="editCommentText"
+        ></textarea>
+        <div class="df-annotation-card-actions">
+          <button
+            mat-button
+            type="button"
+            [disabled]="isSavingAnnotation"
+            (click)="cancelEditSelectedAnnotation()"
+          >
+            Cancel
+          </button>
+          <button
+            color="primary"
+            mat-raised-button
+            type="button"
+            [disabled]="isSavingAnnotation"
+            (click)="saveEditedAnnotation()"
+          >
+            Save
+          </button>
+        </div>
+      } @else {
+        <p class="df-annotation-comment-body">{{ selectedAnnotation.comment }}</p>
+        @if (canEditAnnotation(selectedAnnotation) || canDeleteAnnotation(selectedAnnotation)) {
+          <div class="df-annotation-card-actions">
+            @if (canEditAnnotation(selectedAnnotation)) {
+              <button
+                mat-button
+                type="button"
+                [disabled]="isSavingAnnotation"
+                (click)="startEditSelectedAnnotation()"
+              >
+                Edit
+              </button>
+            }
+            @if (canDeleteAnnotation(selectedAnnotation)) {
+              <button
+                color="warn"
+                mat-button
+                type="button"
+                [disabled]="isSavingAnnotation"
+                (click)="deleteSelectedAnnotation()"
+              >
+                Delete
+              </button>
+            }
+          </div>
+        }
+      }
+    </div>
+  }
+
   @if (pdfBlobUrl) {
     @if (useNativePdfViewer) {
       @if (pdfBlobUrl) {
@@ -58,17 +214,26 @@
         ></iframe>
       }
     } @else {
-      <pdf-viewer
-        [external-link-target]="'blank'"
-        [original-size]="false"
-        [render-text]="true"
-        [show-all]="true"
-        [src]="pdfBlobUrl"
-        [zoom]="zoomValue"
-        [(page)]="pageNumber"
-        (after-load-complete)="onLoaded($event)"
-        (text-layer-rendered)="onTextLayerRendered()"
-      ></pdf-viewer>
+      <div
+        class="df-pdf-viewer-surface"
+        (click)="onPdfSurfaceClick($event)"
+        (mousedown)="onPdfSurfaceMouseDown($event)"
+        (mousemove)="onPdfSurfaceMouseMove($event)"
+        (mouseup)="onPdfSurfaceMouseUp($event)"
+      >
+        <pdf-viewer
+          [external-link-target]="'blank'"
+          [original-size]="false"
+          [render-text]="true"
+          [show-all]="true"
+          [src]="pdfBlobUrl"
+          [zoom]="zoomValue"
+          [(page)]="pageNumber"
+          (after-load-complete)="onLoaded($event)"
+          (page-rendered)="onPageRendered($event)"
+          (text-layer-rendered)="onTextLayerRendered()"
+        ></pdf-viewer>
+      </div>
     }
   } @else {
     <mat-spinner color="accent" diameter="100" strokeWidth="2"></mat-spinner>

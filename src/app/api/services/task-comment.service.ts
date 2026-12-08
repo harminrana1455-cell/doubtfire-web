@@ -18,6 +18,7 @@ import {ExtensionComment} from '../models/task-comment/extension-comment';
 import {ScormExtensionComment} from '../models/task-comment/scorm-extension-comment';
 import {SubmissionComment} from '../models/task-comment/submission-comment';
 import {MappingFunctions} from './mapping-fn';
+import {mapTaskCommentAnnotationSummary} from './submission-annotation.service';
 
 @Injectable()
 export class TaskCommentService extends CachedEntityService<TaskComment> {
@@ -134,6 +135,12 @@ export class TaskCommentService extends CachedEntityService<TaskComment> {
       'overseerTotalSteps',
       'overseerInProgress',
       'overseerStatus',
+      {
+        keys: 'annotation',
+        toEntityFn: (data: object, key: string, _comment: TaskComment) => {
+          return mapTaskCommentAnnotationSummary(data[key] as Record<string, unknown>);
+        },
+      },
     );
 
     this.mapping.addJsonKey('granted');

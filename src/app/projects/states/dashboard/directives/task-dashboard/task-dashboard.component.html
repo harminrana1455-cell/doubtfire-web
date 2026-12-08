@@ -166,6 +166,8 @@
               </button>
               <f-pdf-viewer
                 class="block min-h-0 flex-1"
+                [annotationTask]="task"
+                [canAnnotate]="canManageStaffTask"
                 [pdfUrl]="urls.taskSubmissionPdfUrl"
                 [startPage]="2"
               ></f-pdf-viewer>

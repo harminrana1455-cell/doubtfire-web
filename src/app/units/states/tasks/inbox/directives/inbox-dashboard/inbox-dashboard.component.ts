@@ -125,7 +125,15 @@ export class InboxDashboardComponent implements OnChanges {
 
   public get currentUnitRole(): UnitRole | undefined {
     const currentUser = this.userService.currentUser;
-    return this.task.unit.staff.find((ur) => ur.user.id === currentUser.id);
+    return this.task?.unit?.staff?.find((ur) => ur.user?.id === currentUser?.id);
+  }
+
+  public get canAnnotateSubmission(): boolean {
+    return (
+      this.currentUnitRole?.role === 'Convenor' ||
+      this.currentUnitRole?.role === 'Tutor' ||
+      this.userService.currentUser?.systemRole === 'Admin'
+    );
   }
 
   public get canAccessTutorNotes(): boolean {

@@ -3,6 +3,8 @@
 // Comments -- tasks have many comments
 export * from './task-comment/task-comment';
 export * from '../services/task-comment.service';
+export * from './submission-annotation/submission-annotation';
+export * from '../services/submission-annotation.service';
 
 // Tutorials -- units have many tutorials, organised in streams, with certain types, at certain locations
 export * from './activity-type/activity-type';

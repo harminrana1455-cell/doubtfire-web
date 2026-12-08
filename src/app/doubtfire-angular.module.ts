@@ -135,6 +135,7 @@ import {
   ProjectService,
   SubmissionHistoryService,
   TaskCommentService,
+  SubmissionAnnotationService,
   TaskService,
   TaskSimilarityService,
   TeachingPeriodBreakService,
@@ -793,6 +794,7 @@ const DEFAULT_TOOLTIP_OPTIONS: MatTooltipDefaultOptions = {
     {provide: DateAdapter, useClass: DateFnsAdapter, deps: [MAT_DATE_LOCALE]},
     {provide: MAT_DATE_FORMATS, useValue: MY_DATE_FORMAT},
     TaskCommentService,
+  SubmissionAnnotationService,
     EngagementCommentService,
     EngagementService,
     {

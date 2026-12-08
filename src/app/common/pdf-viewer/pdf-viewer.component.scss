@@ -75,3 +75,139 @@ pdf-viewer {
   overflow-x: hidden;
   overflow-y: visible;
 }
+
+.df-pdf-viewer-surface {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.df-mode-pin .df-pdf-viewer-surface {
+  cursor: crosshair;
+}
+
+.df-mode-highlight .df-pdf-viewer-surface {
+  cursor: text;
+}
+
+.df-annotation-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 12px;
+  background: #e3f2fd;
+  color: #0d47a1;
+  font-size: 13px;
+  border-bottom: 1px solid #bbdefb;
+}
+
+.df-annotation-card {
+  width: calc(100% - 24px);
+  margin: 8px 12px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  z-index: 10;
+}
+
+.df-annotation-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.df-annotation-quote {
+  margin: 6px 0;
+  padding: 4px 8px;
+  border-left: 3px solid #f59e0b;
+  background: #fffbeb;
+  font-size: 12px;
+  color: #475569;
+}
+
+.df-annotation-textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.df-annotation-comment-body {
+  margin: 6px 0;
+  font-size: 13px;
+  white-space: pre-wrap;
+  color: #1e293b;
+}
+
+.df-annotation-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+::ng-deep .df-annotation-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+::ng-deep .df-pin-marker {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50% 50% 50% 0;
+  transform-origin: bottom left;
+  background: #1976d2;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+::ng-deep .df-highlight-rect {
+  position: absolute;
+  background: rgba(250, 204, 21, 0.38);
+  border-bottom: 2px solid rgba(217, 119, 6, 0.8);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+::ng-deep .df-annotation-active {
+  outline: 2px solid #dc2626;
+  z-index: 6;
+}
+
+::ng-deep .df-annotation-draft {
+  opacity: 0.85;
+  outline: 2px dashed #1976d2;
+}
+
+::ng-deep .df-drag-highlight-box {
+  position: absolute;
+  display: none;
+  background: rgba(59, 130, 246, 0.25);
+  border: 1.5px dashed #2563eb;
+  pointer-events: none;
+  z-index: 5;
+}
