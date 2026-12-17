@@ -99,6 +99,8 @@ import {
   TaskCommentComposerComponent,
 } from 'src/app/tasks/task-comment-composer/task-comment-composer.component';
 import {EditProfileComponent} from './account/edit-profile/edit-profile.component';
+import {DisplaySettingsDialogComponent} from './common/modals/display-settings-dialog/display-settings-dialog.component';
+import {DisplaySettingsService} from './common/services/display-settings.service';
 import {ActivityTypeListComponent} from './admin/institution-settings/activity-type-list/activity-type-list.component';
 import {CampusListComponent} from './admin/institution-settings/campuses/campus-list/campus-list.component';
 import {InstitutionSettingsComponent} from './admin/institution-settings/institution-settings.component';
@@ -611,6 +613,7 @@ const DEFAULT_TOOLTIP_OPTIONS: MatTooltipDefaultOptions = {
     SignInComponent,
     EditProfileFormComponent,
     EditProfileComponent,
+    DisplaySettingsDialogComponent,
     UserBadgeComponent,
     TaskStatusCardComponent,
     TaskDueCardComponent,
@@ -758,6 +761,7 @@ const DEFAULT_TOOLTIP_OPTIONS: MatTooltipDefaultOptions = {
   providers: [
     // Services we provide
     AlertService,
+    DisplaySettingsService,
     MarkedPipe,
     CampusService,
     AuthenticationService,

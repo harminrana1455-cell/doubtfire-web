@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import {MediaObserver} from 'ng-flex-layout';
 import {ChangeDetectionStrategy, Component, OnDestroy, OnInit} from '@angular/core';
+import {MatDialog} from '@angular/material/dialog';
 import {Router} from '@angular/router';
 import {Subscription, asapScheduler, observeOn} from 'rxjs';
 import {
@@ -18,6 +19,7 @@ import {GlobalStateService, ViewType} from 'src/app/projects/states/index/global
 import {CheckForUpdateService} from 'src/app/sessions/service-worker-updater/check-for-update.service';
 import {AboutDoubtfireModal} from '../modals/about-doubtfire-modal/about-doubtfire-modal.component';
 import {CalendarModalService} from '../modals/calendar-modal/calendar-modal.service';
+import {DisplaySettingsDialogComponent} from '../modals/display-settings-dialog/display-settings-dialog.component';
 import {QrModalService} from '../modals/qr-modal/qr-modal.service';
 import {SidekiqJobsModalService} from '../modals/sidekiq-jobs-modal/sidekiq-jobs-modal.service';
 import {TutorNotesModalService} from '../modals/tutor-notes-modal/tutor-notes-modal.service';
@@ -72,6 +74,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     private router: Router,
     private tutorNotesModal: TutorNotesModalService,
     private alertService: AlertService,
+    private dialog: MatDialog,
   ) {}
 
   public externalName: string;
@@ -248,6 +251,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   openAboutModal(): void {
     this.aboutDoubtfireModal.show();
+  }
+
+  openDisplaySettings(): void {
+    this.dialog.open(DisplaySettingsDialogComponent, {
+      width: '440px',
+    });
   }
 
   openCalendar(): void {

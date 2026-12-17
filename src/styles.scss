@@ -3,6 +3,7 @@
 @use '@worktile/gantt/styles/index';
 @use 'theme' as *;
 @use 'styles/common/typeface';
+@use 'styles/display-settings';
 @use 'tailwindcss';
 @use 'styles/common/markdown';
 @config '../tailwind.config.js';

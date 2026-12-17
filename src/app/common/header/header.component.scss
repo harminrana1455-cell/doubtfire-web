@@ -1,11 +1,12 @@
 .mat-toolbar {
   height: 72px;
-  background-color: white;
+  background-color: var(--df-surface, white);
+  color: var(--df-text, inherit);
   box-shadow: 3px 4px 5px #0000000d;
   margin-bottom: 20px;
 
   &.inbox {
-    background-color: #f5f5f5;
+    background-color: var(--df-surface-muted, #f5f5f5);
     box-shadow: none;
     margin-bottom: 0px; // nice drop shadow on bottom of toolbar
   }
@@ -17,7 +18,7 @@
   font-family: 'Grotesk';
 
   .mat-icon {
-    color: black;
+    color: var(--df-text, black);
     transform: scale(1.5);
   }
 }

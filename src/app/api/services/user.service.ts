@@ -83,6 +83,11 @@ export class UserService extends CachedEntityService<User> {
         keys: 'createdAt',
         toEntityFn: MappingFunctions.mapDate,
       },
+      'themePreference',
+      'textSize',
+      'dyslexiaFont',
+      'highContrast',
+      'reducedMotion',
     );
 
     this._currentUser = this.anonymousUser;

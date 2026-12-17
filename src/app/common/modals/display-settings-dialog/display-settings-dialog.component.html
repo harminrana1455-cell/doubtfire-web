@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>Display and Accessibility Settings</h2>
+
+<mat-dialog-content class="flex min-w-80 flex-col gap-4 pt-2">
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Theme</mat-label>
+    <mat-select [(ngModel)]="form.themePreference" (ngModelChange)="onSettingChange()">
+      @for (opt of themeOptions; track opt.value) {
+        <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Text Size</mat-label>
+    <mat-select [(ngModel)]="form.textSize" (ngModelChange)="onSettingChange()">
+      @for (opt of textSizeOptions; track opt.value) {
+        <mat-option [value]="opt.value">{{ opt.label }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <div class="flex flex-col gap-3">
+    <mat-slide-toggle
+      color="primary"
+      [(ngModel)]="form.dyslexiaFont"
+      (ngModelChange)="onSettingChange()"
+    >
+      Dyslexia-friendly font
+    </mat-slide-toggle>
+
+    <mat-slide-toggle
+      color="primary"
+      [(ngModel)]="form.highContrast"
+      (ngModelChange)="onSettingChange()"
+    >
+      High contrast mode
+    </mat-slide-toggle>
+
+    <mat-slide-toggle
+      color="primary"
+      [(ngModel)]="form.reducedMotion"
+      (ngModelChange)="onSettingChange()"
+    >
+      Reduced motion
+    </mat-slide-toggle>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="gap-2">
+  <button mat-button type="button" [disabled]="saving" (click)="resetDefaults()">
+    Reset to defaults
+  </button>
+  @if (dialogRef) {
+    <button mat-button type="button" [disabled]="saving" (click)="cancel()">Cancel</button>
+  }
+  <button color="primary" mat-raised-button type="button" [disabled]="saving" (click)="save()">
+    Save
+  </button>
+</mat-dialog-actions>

@@ -5,6 +5,7 @@ import {AsyncSubject, Observable, catchError, map, throwError} from 'rxjs';
 import {User, UserService} from 'src/app/api/models/doubtfire-model';
 import {AppInjector} from 'src/app/app-injector';
 import {AlertService} from 'src/app/common/services/alert.service';
+import {DisplaySettingsService} from 'src/app/common/services/display-settings.service';
 import {DoubtfireConstants} from 'src/app/config/constants/doubtfire-constants';
 import {GlobalStateService, ViewType} from 'src/app/projects/states/index/global-state.service';
 import {RETURN_TO_KEY, currentReturnTo, signInUrl} from 'src/app/sessions/return-to';
@@ -186,6 +187,7 @@ export class AuthenticationService {
     user.authenticationTokenExpiry = response['auth_token_expiry'];
     // Record the current user
     this.userService.currentUser = user;
+    AppInjector.get(DisplaySettingsService).applyFromUser(user);
 
     if (firstTime) {
       // Load everything!
@@ -254,6 +256,7 @@ export class AuthenticationService {
 
       // Change the current user to the anonymous user
       this.userService.currentUser = this.userService.anonymousUser;
+      AppInjector.get(DisplaySettingsService).resetToDefaults();
 
       // Clear global state
       const globalStateService = AppInjector.get(GlobalStateService);

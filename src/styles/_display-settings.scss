@@ -1,0 +1,240 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+// Default Light CSS custom properties
+:root {
+  --df-bg: #fafafa;
+  --df-surface: #ffffff;
+  --df-surface-muted: #f5f5f5;
+  --df-surface-hover: #f3f4f6;
+  --df-text: #111827;
+  --df-text-muted: #4b5563;
+  --df-border: #e5e7eb;
+  --df-primary: #3939ff;
+  --df-primary-contrast: #ffffff;
+  --df-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --df-focus-ring: 0 0 0 2px #3939ff;
+  --df-font-scale: 1;
+}
+
+// Text size scaling
+html[data-text-size='small'] {
+  font-size: 14px;
+  --df-font-scale: 0.875;
+}
+
+html[data-text-size='medium'] {
+  font-size: 16px;
+  --df-font-scale: 1;
+}
+
+html[data-text-size='large'] {
+  font-size: 18px;
+  --df-font-scale: 1.125;
+}
+
+html[data-text-size='extra_large'] {
+  font-size: 20px;
+  --df-font-scale: 1.25;
+}
+
+// Dark Theme
+html[data-theme='dark'] {
+  --df-bg: #111827;
+  --df-surface: #1f2937;
+  --df-surface-muted: #161e2e;
+  --df-surface-hover: #2d3748;
+  --df-text: #f3f4f6;
+  --df-text-muted: #cbd5e1;
+  --df-border: #374151;
+  --df-primary: #7474ff;
+  --df-primary-contrast: #0b0f19;
+  --df-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --df-focus-ring: 0 0 0 2px #9fa3ff;
+
+  body,
+  .mat-app-background {
+    background-color: var(--df-bg);
+    color: var(--df-text);
+  }
+
+  // Angular Material surfaces & shared components
+  .mat-toolbar {
+    background-color: var(--df-surface) !important;
+    color: var(--df-text) !important;
+    border-bottom: 1px solid var(--df-border);
+
+    &.inbox {
+      background-color: var(--df-surface-muted) !important;
+    }
+
+    .mat-icon {
+      color: var(--df-text) !important;
+    }
+  }
+
+  .mat-mdc-card,
+  .mat-mdc-dialog-container .mdc-dialog__surface,
+  .mat-mdc-menu-panel,
+  .mat-mdc-select-panel,
+  .mat-mdc-autocomplete-panel,
+  .mat-mdc-table,
+  .mat-mdc-paginator {
+    background-color: var(--df-surface) !important;
+    color: var(--df-text) !important;
+    border-color: var(--df-border) !important;
+  }
+
+  .mat-mdc-card {
+    border: 1px solid var(--df-border);
+  }
+
+  .mat-mdc-menu-item,
+  .mat-mdc-option,
+  .mat-mdc-header-cell,
+  .mat-mdc-cell,
+  .mat-mdc-list-item,
+  .mat-mdc-tab .mdc-tab__text-label,
+  .mat-mdc-form-field,
+  .mdc-text-field__input,
+  .mdc-floating-label {
+    color: var(--df-text) !important;
+  }
+
+  .mat-mdc-menu-item:hover:not([disabled]),
+  .mat-mdc-option:hover:not(.mdc-list-item--disabled),
+  .f-table.selectable .mat-mdc-row:hover .mat-mdc-cell,
+  .table-selectable .mat-mdc-row:hover .mat-mdc-cell {
+    background-color: var(--df-surface-hover) !important;
+  }
+
+  .mat-mdc-row,
+  .mat-mdc-header-row {
+    border-bottom-color: var(--df-border) !important;
+  }
+
+  .mat-mdc-outlined-button:not(:disabled),
+  .mat-mdc-button:not(:disabled) {
+    color: var(--df-text);
+  }
+
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: var(--df-border) !important;
+  }
+
+  // Common hardcoded light backgrounds in shared views
+  .bg-white {
+    background-color: var(--df-surface) !important;
+  }
+
+  .bg-slate-50,
+  .bg-gray-50 {
+    background-color: var(--df-surface-muted) !important;
+  }
+
+  .text-slate-900,
+  .text-slate-800,
+  .text-gray-900,
+  .text-gray-800 {
+    color: var(--df-text) !important;
+  }
+
+  .text-slate-600,
+  .text-slate-500,
+  .text-gray-600,
+  .text-gray-500 {
+    color: var(--df-text-muted) !important;
+  }
+
+  .border-slate-200,
+  .border-gray-200 {
+    border-color: var(--df-border) !important;
+  }
+}
+
+// High Contrast Mode (works in both Light and Dark)
+html.df-high-contrast {
+  --df-border: #000000;
+  --df-focus-ring: 0 0 0 3px #ffbf00;
+
+  &[data-theme='dark'] {
+    --df-bg: #000000;
+    --df-surface: #0a0a0a;
+    --df-surface-muted: #121212;
+    --df-text: #ffffff;
+    --df-text-muted: #facc15;
+    --df-border: #ffffff;
+    --df-primary: #ffff00;
+    --df-primary-contrast: #000000;
+  }
+
+  &[data-theme='light'] {
+    --df-bg: #ffffff;
+    --df-surface: #ffffff;
+    --df-text: #000000;
+    --df-text-muted: #111111;
+    --df-border: #000000;
+    --df-primary: #0000cc;
+  }
+
+  .mat-mdc-card,
+  .mat-mdc-dialog-container .mdc-dialog__surface,
+  .mat-mdc-menu-panel,
+  .mat-toolbar,
+  .mat-mdc-table,
+  .mat-mdc-outlined-button,
+  .mat-mdc-raised-button {
+    border: 2px solid var(--df-border) !important;
+    box-shadow: none !important;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 3px solid #ffbf00 !important;
+      outline-offset: 2px !important;
+    }
+  }
+}
+
+// Dyslexia-Friendly Font Mode
+html.df-dyslexia-font {
+  body,
+  .mat-typography,
+  .mat-mdc-card,
+  .mat-mdc-button,
+  .mat-mdc-raised-button,
+  .mat-mdc-menu-item,
+  .mat-mdc-table,
+  .mat-mdc-dialog-container,
+  .mat-toolbar,
+  input,
+  textarea,
+  select {
+    font-family: 'OpenDyslexic', 'Comic Sans MS', 'Verdana', 'Arial', sans-serif !important;
+    letter-spacing: 0.04em !important;
+    word-spacing: 0.12em !important;
+    line-height: 1.6 !important;
+  }
+
+  .mat-icon {
+    font-family: 'Material Icons' !important;
+    letter-spacing: normal !important;
+    word-spacing: normal !important;
+  }
+}
+
+// Reduced Motion Mode
+html.df-reduced-motion *,
+html.df-reduced-motion *::before,
+html.df-reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

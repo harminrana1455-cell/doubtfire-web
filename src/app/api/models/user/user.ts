@@ -29,6 +29,13 @@ export class User extends Entity {
   public autoTimezone: boolean;
   public createdAt: Date;
 
+  // Display and accessibility preferences
+  public themePreference: 'light' | 'dark' | 'system';
+  public textSize: 'small' | 'medium' | 'large' | 'extra_large';
+  public dyslexiaFont: boolean;
+  public highContrast: boolean;
+  public reducedMotion: boolean;
+
   public static get browserTimezone(): string {
     return Intl.DateTimeFormat().resolvedOptions().timeZone;
   }
